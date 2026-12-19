@@ -1,6 +1,5 @@
 import { Page } from '@playwright/test';
 import url from '../data/all_urls.json';
-import timeout from '../data/timeouts.json';
 import { Header } from './header.ts';
 
 export class InventoryPage {
