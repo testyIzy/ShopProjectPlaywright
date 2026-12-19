@@ -70,6 +70,6 @@ test.describe('Change Cart Tests - remove', { tag: ['@change-shopping-cart-remov
             await test.step('The customer verifies number of products on cart badge', async () => {
                 await expect(cartPage.header.shoppingCartBadge).toHaveText('2');
             });
-        }
+        }                                                                                                                                                           
     );
 })
