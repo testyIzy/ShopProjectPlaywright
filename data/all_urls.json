@@ -1,0 +1,6 @@
+{
+  "mainUrl": "https://www.saucedemo.com/",
+  "inventoryUrl": "https://www.saucedemo.com/inventory.html",
+  "inventoryItemUrl": "https://www.saucedemo.com/inventory-item.html?id=",
+  "cartUrl": "https://www.saucedemo.com/cart.html"
+}
