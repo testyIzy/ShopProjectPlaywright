@@ -80,4 +80,9 @@ export class CartPage {
     async continueShopping(): Promise<void> {
         await this.continueShoppingButton.click();
     }
+
+    //go to checkout
+    async goToCheckout():Promise<void>{
+        await this.checkoutButton.click();
+    }
 }

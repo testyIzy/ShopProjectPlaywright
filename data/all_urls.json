@@ -2,5 +2,7 @@
   "mainUrl": "https://www.saucedemo.com/",
   "inventoryUrl": "https://www.saucedemo.com/inventory.html",
   "inventoryItemUrl": "https://www.saucedemo.com/inventory-item.html?id=",
-  "cartUrl": "https://www.saucedemo.com/cart.html"
+  "cartUrl": "https://www.saucedemo.com/cart.html",
+  "checkoutStepOneUrl": "https://www.saucedemo.com/checkout-step-one.html",
+  "checkoutStepTwoUrl": "https://www.saucedemo.com/checkout-step-two.html"
 }
