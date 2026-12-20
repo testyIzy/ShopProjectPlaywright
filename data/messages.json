@@ -1,5 +1,10 @@
 {
-    "errorMessage":{
+    "errorMessage": {
         "locked_out_user": "Epic sadface: Sorry, this user has been locked out."
+    },
+
+    "infoMessage": {
+        "order_completed": "Thank you for your order!",
+        "order_completed_description":"Your order has been dispatched, and will arrive just as fast as the pony can get there!"
     }
 }

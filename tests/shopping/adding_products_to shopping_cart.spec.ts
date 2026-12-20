@@ -4,7 +4,7 @@ import { CartPage } from '../../pages/cart.ts';
 import urls from '../../data/all_urls.json';
 
 test.describe('Shopping Tests', { tag: ['@shopping-list', '@shopping-cart'] }, () => {
-    test('Add one product to shopping cart', { tag: ['@shopping-cart-one'] },
+    test('Add one product to shopping cart', { tag: ['@shopping-cart-one-product'] },
         async ({ cleanedShoppingCartPage }) => {
             const productName = 'Sauce Labs Fleece Jacket';
             const inventoryPage = new InventoryPage(cleanedShoppingCartPage);
@@ -32,7 +32,7 @@ test.describe('Shopping Tests', { tag: ['@shopping-list', '@shopping-cart'] }, (
             });
         });
 
-    test('Add more products to shopping cart', { tag: ['@shopping-cart-multiple'] },
+    test('Add more products to shopping cart', { tag: ['@shopping-cart-many-products'] },
         async ({ cleanedShoppingCartPage }) => {
             const inventoryPage = new InventoryPage(cleanedShoppingCartPage);
             const cartPage = new CartPage(cleanedShoppingCartPage);

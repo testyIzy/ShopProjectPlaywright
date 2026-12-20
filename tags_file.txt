@@ -1,0 +1,4 @@
+main page: @login
+inventory page:@shopping-list, @shopping-list-remove
+cart page:@shopping-cart,@shopping-cart-one-product,@shopping-cart-many-products,@shopping-cart-remove'
+checkout steps page:'@checkout-steps', '@order_confirmed'

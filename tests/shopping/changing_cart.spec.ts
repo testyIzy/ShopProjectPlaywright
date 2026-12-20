@@ -2,7 +2,7 @@ import { InventoryPage } from "../../pages/inventoryPage";
 import { test, expect } from '../../fixtures/shoppingCart.fixture.ts';
 import { CartPage } from "../../pages/cart.ts";
 
-test.describe('Change Cart Tests - remove', { tag: ['@change-shopping-cart-remove','@shopping-cart','@shopping-cart-remove'] }, () => {
+test.describe('Change Cart Tests - remove', { tag: ['@shopping-cart','@shopping-cart-remove'] }, () => {
     test('Remove products from shopping cart',
         async ({ cleanedShoppingCartPage }) => {
             const inventoryPage = new InventoryPage(cleanedShoppingCartPage);
@@ -38,7 +38,7 @@ test.describe('Change Cart Tests - remove', { tag: ['@change-shopping-cart-remov
             });
         });
 
-    test('Remove products from shopping cart on product list', { tag: ['@shopping-list'] },
+    test('Remove products from shopping cart on product list', { tag: ['@shopping-list-remove'] },
         async ({ cleanedShoppingCartPage }) => {
             const inventoryPage = new InventoryPage(cleanedShoppingCartPage);
             const cartPage = new CartPage(cleanedShoppingCartPage);

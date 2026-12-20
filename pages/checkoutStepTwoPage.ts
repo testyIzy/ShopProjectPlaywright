@@ -1,7 +1,8 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import urls from '../data/all_urls.json';
 import { Header } from './header.ts';
 import { StringHelper } from '../utils/stringHelper.ts';
+import constance from '../data/testdata_constance.json'
 
 export class CheckoutStepTwoPage {
     readonly checkoutStepTwoUrl = urls.checkoutStepTwoUrl;
@@ -59,23 +60,33 @@ export class CheckoutStepTwoPage {
         return sum
     }
 
-    //Gets subtotal value
-    async getSubtotal(): Promise<string> {
-        const subtotal = await this.subtotal.textContent();
-        if (!subtotal) {
+    //Gets price value from expression
+    async getPrice(locator: Locator): Promise<string> {
+        const value = await locator.textContent();
+        if (!value) {
             return '';
         }
 
-        const separatorIndex = subtotal.indexOf(':');
+        const separatorIndex = value.indexOf(':');
         return separatorIndex >= 0
-            ? subtotal.slice(separatorIndex + 1).trim()
-            : subtotal.trim();
+            ? value.slice(separatorIndex + 1).trim()
+            : value.trim();
     }
 
     //Removes currency 
     removeCurrency(expression: string): number {
         const stringHelper = new StringHelper();
         return stringHelper.removeCurrency(expression)
+    }
+
+    //Calculates tax
+    calculateTax(amount: number): number {
+        return Math.round((amount * constance.tax + Number.EPSILON) * 100) / 100
+    }
+
+    //Calculates total
+    calculateTotalAmount(amount: number): number {
+        return Math.round((amount + this.calculateTax(amount) + Number.EPSILON) * 100) / 100
     }
 
 }
