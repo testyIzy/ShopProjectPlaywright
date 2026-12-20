@@ -1,14 +1,14 @@
 export class StringHelper{
 
     removeCurrency(expression:string):number{
-        const firstNumber=expression.search(/\d/);
-        const firstLetter=expression.search(/\p{L}/u);
-        if (firstLetter===1){
-            expression.slice(firstNumber-1)
+        const firstNumber=expression.trim().search(/\d/);
+        const firstLetter=expression.trim().search(/\D/);
+        let numericPrice;
+        if (firstLetter===0){
+          numericPrice= Number( expression.slice(firstNumber).replace(',', '.').trim())
         }else{
-            expression.slice(0,-(expression.length-firstLetter))
+            numericPrice=Number(expression.slice(0,-(expression.length-firstLetter)).replace(',', '.').trim())
         }
-        const numericPrice = Number(expression.replace(',', '.').trim());
         return numericPrice
 
     }

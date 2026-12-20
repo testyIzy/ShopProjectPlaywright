@@ -5,7 +5,13 @@ import urls from "../../data/all_urls.json"
 import { CheckoutStepOnePage } from "../../pages/checkoutStepOnePage.ts";
 import { CheckoutStepTwoPage } from "../../pages/checkoutStepTwoPage.ts";
 
-test('Filling in checkout page - correct data', { tag: ['@checkout-step-1'] },
+const examples = [
+    { numberOfProduct: 1, firstName: 'Adam', lastName: 'Wiśniewski', postalCode: '91-115' },
+    { numberOfProduct: 3, firstName: 'Anna', lastName: 'Kowalska', postalCode: '00-001' },
+];
+
+for(const{numberOfProduct, firstName,lastName,postalCode}of examples){
+test(`Filling in checkout page - correct data - ${numberOfProduct} product(s)`, { tag: ['@checkout-step-1'] },
     async ({ cleanedShoppingCartPage }) => {
         const inventoryPage = new InventoryPage(cleanedShoppingCartPage);
         const productName = 'Sauce Labs Fleece Jacket';
@@ -14,8 +20,8 @@ test('Filling in checkout page - correct data', { tag: ['@checkout-step-1'] },
             await expect(cleanedShoppingCartPage).toHaveURL(inventoryPage.inventoryUrl);
         });
 
-        await test.step(`The customer adds "${productName}" to the cart`, async () => {
-            await inventoryPage.addItemToCart(productName);
+        await test.step(`The customer adds ${numberOfProduct} product(s) to the cart`, async () => {
+            await inventoryPage.addMultipleItemsToCart(numberOfProduct);
         });
 
         const cartPage = new CartPage(cleanedShoppingCartPage);
@@ -38,9 +44,9 @@ test('Filling in checkout page - correct data', { tag: ['@checkout-step-1'] },
         });
 
         const checkoutPageStepTwo = new CheckoutStepTwoPage(cleanedShoppingCartPage);
-        await test.step('TCheck sum', async () => {
+        await test.step('Veryfing subtotal sum', async () => {
             const numericSubtotal = checkoutPageStepTwo.removeCurrency(await checkoutPageStepTwo.getSubtotal())
-            console.log("numericSubtotal:" + numericSubtotal)
             expect(await checkoutPageStepTwo.calculateTotalSum()).toBe(numericSubtotal)
         });
     })
+}

@@ -56,14 +56,20 @@ export class CheckoutStepTwoPage {
         for (const price of allPrices) {
             sum = sum + stringHelper.removeCurrency(price);
         }
-        console.log ("suma : "+sum)
         return sum
     }
 
     //Gets subtotal value
     async getSubtotal(): Promise<string> {
         const subtotal = await this.subtotal.textContent();
-        return subtotal ?? '';
+        if (!subtotal) {
+            return '';
+        }
+
+        const separatorIndex = subtotal.indexOf(':');
+        return separatorIndex >= 0
+            ? subtotal.slice(separatorIndex + 1).trim()
+            : subtotal.trim();
     }
 
     //Removes currency 
